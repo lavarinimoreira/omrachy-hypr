@@ -1,0 +1,45 @@
+# Application bindings
+$terminal = uwsm app -- $TERMINAL
+$browser = omarchy-launch-browser
+
+bindd = SUPER, return, Terminal, exec, $terminal --working-directory=$(omarchy-cmd-terminal-cwd)
+bindd = SUPER, F, File manager, exec, uwsm app -- nautilus --new-window
+bindd = SUPER, B, Browser, exec, $browser
+bindd = SUPER SHIFT, B, Browser (private), exec, $browser --private
+bindd = SUPER, M, Music, exec, omarchy-launch-or-focus spotify
+bindd = SUPER, N, Editor, exec, omarchy-launch-editor
+bindd = SUPER, T, Activity, exec, $terminal -e btop
+bindd = SUPER, D, Docker, exec, $terminal -e lazydocker
+bindd = SUPER, G, Signal, exec, omarchy-launch-or-focus signal "uwsm app -- signal-desktop"
+bindd = SUPER, O, Obsidian, exec, omarchy-launch-or-focus obsidian "uwsm app -- obsidian -disable-gpu --enable-wayland-ime"
+bindd = SUPER, slash, Passwords, exec, uwsm app -- 1password
+# bindd = SUPER, S, Steam, exec, uwsm app -- steam
+windowrulev2 = workspace 6, class:^(steam)$
+bind = SUPER, S, exec, uwsm app -- steam && hyprctl dispatch workspace 6
+bindd = SUPER, C, VSCode, exec, uwsm app code
+
+# If your web app url contains #, type it as ## to prevent hyperland treat it as comments
+bindd = SUPER, A, ChatGPT, exec, omarchy-launch-webapp "https://chatgpt.com"
+bindd = SUPER SHIFT, C, ClaudeAI, exec, omarchy-launch-webapp "https://claude.ai/new"
+bindd = SUPER SHIFT, S, DeepSeek, exec, omarchy-launch-webapp "https://chat.deepseek.com/"
+bindd = SUPER SHIFT, A, Grok, exec, omarchy-launch-webapp "https://grok.com"
+# bindd = SUPER, C, Calendar, exec, omarchy-launch-webapp "https://app.hey.com/calendar/weeks/"
+bindd = SUPER, E, Email, exec, omarchy-launch-webapp "https://mail.google.com/mail/u/0/##inbox"
+bindd = SUPER, Y, YouTube, exec, omarchy-launch-webapp "https://youtube.com/"
+bindd = SUPER SHIFT, G, WhatsApp, exec, omarchy-launch-or-focus-webapp WhatsApp "https://web.whatsapp.com/"
+bindd = SUPER ALT, G, Google Messages, exec, omarchy-launch-or-focus-webapp "Google Messages" "https://messages.google.com/web/conversations"
+bindd = SUPER, X, X, exec, omarchy-launch-webapp "https://x.com/"
+bindd = SUPER SHIFT, X, X Post, exec, omarchy-launch-webapp "https://x.com/compose/post"
+
+# bindd = SUPER SHIFT, D, CursoDev, exec, omarchy-launch-webapp "https://curso.dev/web/aulas"
+bindd = SUPER SHIFT, D, Discord, exec, omarchy-launch-webapp "https://discord.com/channels/@me" && hyprctl dispatch workspace 5
+
+# Overwrite existing bindings, like putting Omarchy Menu on Super + Space
+# unbind = SUPER, Space
+# bindd = SUPER, SPACE, Omarchy menu, exec, omarchy-menu
+
+# Mouse bindings
+bind = , mouse:275, workspace, e-1  # Side button 2 click (next workspace)
+bind = , mouse:276, workspace, e+1  # Side button 1 click (previous workspace)
+# bind = , mouse:277, workspace, 3
+bind = , mouse:277, killactive # bind do botão 277 do mouse para fechar janela
